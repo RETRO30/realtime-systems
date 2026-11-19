@@ -2,4 +2,6 @@
 ## Системы реального времени
 Лабораторные работы. Студент: Шаталов Станислав Михайлович
 
-Windows 11, Visual Studio Code, GNU Compiler Collection - g++, gdb
+Редактор кода: Visual Studio Code
+Компилятор: g++/gcc (GNU Compilers Collection)
+Сборка: CMake

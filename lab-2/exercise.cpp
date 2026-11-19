@@ -4,8 +4,6 @@
 #include <time.h>
 #include <iostream>
 
-// std::mutex m;
-
 void Func(std::string name)
 {
     long double i = 0;
@@ -18,9 +16,11 @@ void Func(std::string name)
         now = clock();
     }
 
-    // m.lock();
+#ifndef WITHOUT_MUTEX
+    static std::mutex m;
+    std::lock_guard<std::mutex> lock(m);
+#endif
     std::cout << name << ": " << i << std::endl;
-    // m.unlock();
 }
 
 int main()
@@ -31,6 +31,4 @@ int main()
     thread1.join();
     thread2.join();
     thread3.join();
-
-    // system("pause");
 }
